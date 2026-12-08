@@ -45,3 +45,9 @@
 - Final thresholds for routing (low and high confidence bands): to be chosen on the Jigsaw validation split only.
 - LLM prompt and cost assumptions: to be set in Phase 3.
 - Whether to use the card's `binary` config for Measuring Hate Speech: not needed, since the score-based label already matches the card's recommended cutoff.
+
+## 9. Baseline results (Jigsaw validation)
+- Model: TF-IDF (1–2 grams, min_df=2, max 100k features, sublinear TF) + logistic regression, class_weight=balanced
+- Toxic: precision 0.642, recall 0.856, F1 0.733
+- Accuracy: 0.940 (secondary)
+- Evaluated on validation split only. Test split reserved for final reporting.
