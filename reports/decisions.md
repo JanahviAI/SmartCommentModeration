@@ -58,3 +58,10 @@
 - Send to LLM otherwise
 - Validation result: 26.1% to LLM, 2.96% of toxic comments missed, 96 clean comments flagged to humans
 - Rationale: missed toxic comments are the most costly error, so low threshold is set conservatively. Full sweep table in scripts output.
+
+## 11. Rules layer (validated on Jigsaw validation)
+- all_caps_shout: 93 hits, 71.0% toxic. Kept as review trigger.
+- doxxing_email: 56 hits, 3.6% toxic. Kept for privacy review only; not evaluated as a toxicity signal.
+- doxxing_phone: 9 hits, 22.2% toxic. Too few hits to judge; kept for privacy review.
+- spam_link: 0 hits on this dataset. Untested; not claimed as a result.
+- All rules route to human review, never to automatic action.
