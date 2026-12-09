@@ -51,3 +51,10 @@
 - Toxic: precision 0.642, recall 0.856, F1 0.733
 - Accuracy: 0.940 (secondary)
 - Evaluated on validation split only. Test split reserved for final reporting.
+
+## 10. Routing thresholds (chosen on Jigsaw validation)
+- Auto-allow if p_toxic < 0.02
+- Send to human review if p_toxic > 0.70
+- Send to LLM otherwise
+- Validation result: 26.1% to LLM, 2.96% of toxic comments missed, 96 clean comments flagged to humans
+- Rationale: missed toxic comments are the most costly error, so low threshold is set conservatively. Full sweep table in scripts output.
