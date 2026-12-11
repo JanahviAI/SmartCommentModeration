@@ -65,3 +65,9 @@
 - doxxing_phone: 9 hits, 22.2% toxic. Too few hits to judge; kept for privacy review.
 - spam_link: 0 hits on this dataset. Untested; not claimed as a result.
 - All rules route to human review, never to automatic action.
+
+## 12. Router validation (Jigsaw validation split)
+- ALLOW 67.9%, LLM 25.9%, REVIEW 6.2%
+- Toxic missed by automatic allow: 67 of 2,294 (2.9%)
+- Clean comments sent to review: 182 (includes rules-layer flags)
+- LLM stage not yet implemented; LLM-routed comments are undecided in these numbers
