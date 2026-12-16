@@ -80,3 +80,17 @@
   - a2b59513820e5d50: "The SVG is fucked up." Profanity about a file, not a person. Label is debatable.
 - Decision: keep the moderation-focused definition. Report the mismatch as a limitation, not as a model failure.
 - Sample is 20 comments, so no miss rate is claimed from it.
+
+## 14. Stress test: Jigsaw-trained classifier on Measuring Hate Speech test split (n=5,935)
+- Classifier alone (cutoff 0.5): F1 0.55, precision 0.456, recall 0.695
+- Routing (0.02 / 0.70): auto-allowed 12.4%, LLM 54.6%, human 33.0%
+- Hateful comments auto-allowed: 43 of 1,553 (2.8%)
+- Interpretation: F1 drops across datasets because source and label definitions differ. Reported as a generalization limit.
+- Cost note: LLM share is 54.6% here versus 25.9% on Jigsaw. Full LLM evaluation on this dataset is not affordable, so the comparison uses a capped sample.
+
+## 15. Identity audit (Measuring Hate Speech test, non-hateful comments)
+- Overall FPR: 29.5% (n=4,382)
+- Gender 40.4% (n=1,790), sexuality 38.8% (n=968), disability 40.9% (n=115), age 30.8% (n=172)
+- Race 22.9% (n=1,640), religion 18.0% (n=878), origin 14.5% (n=1,073), politics 22.0% (n=404)
+- Every comment in this split targets at least one group, so no clean non-identity baseline exists here. Comparison uses the overall rate.
+- Groups overlap; small-sample groups (disability, age) are reported with caution.
