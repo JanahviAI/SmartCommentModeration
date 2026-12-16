@@ -94,3 +94,12 @@
 - Race 22.9% (n=1,640), religion 18.0% (n=878), origin 14.5% (n=1,073), politics 22.0% (n=404)
 - Every comment in this split targets at least one group, so no clean non-identity baseline exists here. Comparison uses the overall rate.
 - Groups overlap; small-sample groups (disability, age) are reported with caution.
+
+## 16. Three-way comparison (Jigsaw validation, 100-comment sample, seed 7)
+- Sample has 11 toxic comments, so differences of 1–2 comments are noise.
+- Classifier only: F1 0.706, FP 0, FN 5, 0 LLM calls
+- Hybrid: F1 0.667, FP 5, FN 3, 23 fresh LLM calls (about 23% of sample)
+- LLM only: F1 0.209, FP 66, FN 2, 7 fresh calls (run on cached comments only, so not a full cost measure)
+- The LLM-only score is driven by the prompt counting "uncertain" as flagged. It shows how this prompt behaves, not the ceiling for LLMs.
+- Cost: LLM calls are capped by LLM_MAX_CALLS. Measured spend is in the balance check, recorded separately.
+- Full-validation runs were skipped for budget reasons. Results here are a small-sample estimate.
