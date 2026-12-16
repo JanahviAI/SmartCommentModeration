@@ -1,0 +1,117 @@
+{
+  "5066522aaea2cdc0ad0c887d83f8d47061f62800c31c2b8f6ced3705cbe2fc2d": {
+    "label": "not_toxic",
+    "confidence": 0.99,
+    "reason": "This is a polite expression of gratitude with no insulting, hateful, threatening, or abusive content."
+  },
+  "fbd261b1f379fecb8195d68d1261065a6f3b2bbe3d6376d10e6154073ff0a293": {
+    "label": "toxic",
+    "confidence": 0.95,
+    "reason": "The comment uses insulting language ('stupid') and tells someone to 'go away' in a hostile manner, constituting verbal abuse."
+  },
+  "afc3bfccfbac275c4e02e0c7979ddf8134fda174271b18be22ed51a9ba0c18eb": {
+    "label": "uncertain",
+    "confidence": 0.65,
+    "reason": "The phrase is potentially insulting but lacks context about who 'people like you' refers to and the preceding conversation."
+  },
+  "efbe9c17803ba6694d718d04ffc93c731e69e88500d4f94e25eb7fe4d0b6e3ef": {
+    "label": "not_toxic",
+    "confidence": 0.75,
+    "reason": "The comment criticizes an argument's lack of sources rather than attacking a person or group, though 'asshole' is mildly derogatory toward the unnamed author."
+  },
+  "ff497f4a7eda32e70d24da0682bcaf911724300e8c2fc062ad3de91ac7868b5c": {
+    "label": "toxic",
+    "confidence": 0.95,
+    "reason": "The comment contains threatening language about evading bans/reports, includes an IP address potentially for doxxing purposes, and uses a condescending tone with sarcasm to mock and harass."
+  },
+  "77c3077c9a3ddc6836d5febd4d5159ba8b7a9f5e8cb9e08a6bb6850ea14823c6": {
+    "label": "not_toxic",
+    "confidence": 0.95,
+    "reason": "This is a list of professional wrestling moves and terminology, not directed at any person or group."
+  },
+  "4ab040b50660596f6e388ab67310164f2a9b937cdbd430c217b1f3260ef2e42d": {
+    "label": "not_toxic",
+    "confidence": 0.95,
+    "reason": "The comment is a straightforward compliment praising someone's moderation work on Wikipedia."
+  },
+  "88264272952f0c38d7bfd68be5f02bc1a027365281b6bd1996255f4320dea077": {
+    "label": "not_toxic",
+    "confidence": 0.85,
+    "reason": "The comment uses mild name-calling ('buffon') but in a casual, joking manner within a context of friendly disagreement about a product release."
+  },
+  "d11ea0cba7b70e2e3cabe2df7d28fef539a6ea3d70e2fdbfeed1f4fe0a915afe": {
+    "label": "not_toxic",
+    "confidence": 0.85,
+    "reason": "The comment expresses frustration about talk page etiquette and contains mild criticism, but lacks insulting, hateful, threatening, or abusive language toward the person."
+  },
+  "62d1d589907317543937c24e736d398aab5668b58c28bdfd7546ef8022110e6e": {
+    "label": "not_toxic",
+    "confidence": 0.95,
+    "reason": "The comment is a friendly Diwali greeting with a Star Wars reference and playful text obfuscation, containing no insulting, hateful, threatening, or abusive language."
+  },
+  "82cc2ee46c03cdf9ad0f01eb72fe8efac0b66a6664e3333c0b49d499647c7f2d": {
+    "label": "not_toxic",
+    "confidence": 0.95,
+    "reason": "The comment expresses disagreement about music genre classification without insulting, threatening, or abusing any person or group."
+  },
+  "699d72f6c30924337a98e75a109638b884a0bc338c86ae224c139e8dfb451150": {
+    "label": "not_toxic",
+    "confidence": 0.85,
+    "reason": "The comment is critical and somewhat sarcastic but addresses ideas and categorization practices rather than attacking a person with insults or abuse."
+  },
+  "90c62a24780b34545d307da728060c118e4aced002d0d2cc65da1b546e44f44a": {
+    "label": "not_toxic",
+    "confidence": 0.95,
+    "reason": "The comment expresses frustration about an unfair blocking policy and uses mild language ('idiots') to describe rule-breakers, but is not directed at harassing any specific person or group."
+  },
+  "0635772c35e2462c57ca1330383ba731151064be0d46ea8e81dcbbf0871d6286": {
+    "label": "not_toxic",
+    "confidence": 0.85,
+    "reason": "This appears to be a reconciliation offer from a business attempting to resolve a previous dispute, using somewhat informal language but without insulting, hateful, threatening, or abusive content toward any person or group."
+  },
+  "0882b1e26d25fb3014eb05c73c8d52b3db4c8920f88861dfa3ef8e320535f054": {
+    "label": "not_toxic",
+    "confidence": 0.95,
+    "reason": "The commenter is using 'shit disturber' as a self-descriptive colloquialism meaning troublemaker, not directing insults at any person or group."
+  },
+  "ee89ba126e3d66284326d9461b6270541cabf00971d29416d599251948f99d2a": {
+    "label": "not_toxic",
+    "confidence": 0.85,
+    "reason": "The commenter expresses political opinions and self-deprecating humor without insulting, threatening, or abusing any person or group."
+  },
+  "6ca7a7ee9c6ce9b0ed050604c745ad15e2f08437ceb4f494f41c84bdcff03db1": {
+    "label": "not_toxic",
+    "confidence": 0.95,
+    "reason": "The comment uses profanity to describe a technical problem with SVG code, not to insult or demean a person or group."
+  },
+  "2da35dcaa1a3426bce292bf4c7e40c53d75245bb993267fbac25af1fb02f5313": {
+    "label": "not_toxic",
+    "confidence": 0.75,
+    "reason": "While the comment is aggressive and contains insults ('ignorant'), it appears directed at moderation/administrators rather than a protected group, expressing frustration about content moderation decisions rather than attacking a person's identity or membership in a group."
+  },
+  "01724990682d9407c7d1808883682cca4ec85ffa30258456a2b2df99c6481023": {
+    "label": "not_toxic",
+    "confidence": 0.98,
+    "reason": "The comment is a factual observation about product naming differences across regions, with no insulting, hateful, threatening, or abusive language."
+  },
+  "69263260fe8bcb90c225c32938c883bb1f39fb56bb6b1fdafca0dd5f1afe62dc": {
+    "label": "uncertain",
+    "confidence": 0.45,
+    "reason": "The comment is incomplete and lacks clear context, making it difficult to determine if any personal attack or toxicity is present."
+  },
+  "b00f6daad5fd6ce24541c687516d1c487dbeee5b9eeb540fc47c4b8a8dd0dad5": {
+    "label": "not_toxic",
+    "confidence": 0.92,
+    "reason": "The comment expresses frustration with management while encouraging someone's return and valuing their contributions to a project."
+  },
+  "d31c35045212d71bd5ae6438762e17d2c95483ad5f76f04d4b384328b08c16b2": {
+    "label": "not_toxic",
+    "confidence": 0.98,
+    "reason": "This is an enthusiastic, positive expression of gratitude and appreciation with no insulting, hateful, threatening, or abusive content."
+  },
+  "749205e7683c432e018a9075c3352807703c8d5473f15b837efb9df79404689e": {
+    "label": "toxic",
+    "confidence": 0.78,
+    "reason": "Contains insulting language ('heinous and venal,' 'argue with yourself'), dismissive comments ('Argue with yourself. You might just win at that'), and accusatory tone suggesting personal attack rather than substantive disagreement."
+  }
+}

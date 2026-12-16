@@ -25,5 +25,12 @@ def route(text: str) -> dict:
     if p > HIGH:
         return {"action": "REVIEW", "layer": "classifier", "reason": None, "p_toxic": p}
 
-    # Layer 3: ambiguous. Placeholder until the LLM reviewer is built.
-    return {"action": "LLM", "layer": "classifier", "reason": None, "p_toxic": p}
+        # Layer 3: ambiguous. Ask the LLM reviewer.
+    from llm.reviewer import review
+    verdict = review(text)
+    if verdict["label"] == "not_toxic" and verdict.get("confidence", 0) >= 0.8:
+        return {"action": "ALLOW", "layer": "llm", "reason": verdict["reason"], "p_toxic": p}
+    if verdict["label"] == "toxic" and verdict.get("confidence", 0) >= 0.8:
+        return {"action": "REVIEW", "layer": "llm", "reason": verdict["reason"], "p_toxic": p}
+    # Anything uncertain or low-confidence goes to a human
+    return {"action": "REVIEW", "layer": "llm", "reason": verdict["reason"], "p_toxic": p}
