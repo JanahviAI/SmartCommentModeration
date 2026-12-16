@@ -71,3 +71,12 @@
 - Toxic missed by automatic allow: 67 of 2,294 (2.9%)
 - Clean comments sent to review: 182 (includes rules-layer flags)
 - LLM stage not yet implemented; LLM-routed comments are undecided in these numbers
+
+## 13. Label definition mismatch (LLM sample, 20 comments)
+- Jigsaw `toxic` includes profanity even when not directed at a person.
+- LLM prompt defines toxic as insult, hate, threat, or abuse toward a person or group.
+- The two "missed" toxic comments in the 20-comment sample were checked by hand:
+  - 07a72f0b59459a3f: self-description, no attack. Label looks wrong.
+  - a2b59513820e5d50: "The SVG is fucked up." Profanity about a file, not a person. Label is debatable.
+- Decision: keep the moderation-focused definition. Report the mismatch as a limitation, not as a model failure.
+- Sample is 20 comments, so no miss rate is claimed from it.
