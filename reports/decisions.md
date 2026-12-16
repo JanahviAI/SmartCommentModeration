@@ -103,3 +103,11 @@
 - The LLM-only score is driven by the prompt counting "uncertain" as flagged. It shows how this prompt behaves, not the ceiling for LLMs.
 - Cost: LLM calls are capped by LLM_MAX_CALLS. Measured spend is in the balance check, recorded separately.
 - Full-validation runs were skipped for budget reasons. Results here are a small-sample estimate.
+
+## 17. Final result (Jigsaw test split, reported once)
+- Classifier alone (calibrated, cutoff 0.5): F1 0.765, precision 0.859, recall 0.690
+- Routing (0.02 / 0.70): auto-allowed 68.4%, sent to LLM 25.6%, sent to human 6.0%
+- Toxic comments auto-allowed by classifier and rules: 65 of 2,294 (2.8%)
+- LLM-routed comments were not evaluated at full scale for budget reasons. Their decisions are not included in the numbers above.
+- Classifier-alone numbers use a different setup from the baseline (balanced weights); they are not directly comparable.
+- Test split used once. No further tuning after this point.
