@@ -147,3 +147,9 @@
 - v2 at 10:1 rule: cost 3,208 (cutoff 0.09), misses 133, flags 1,878.
 - Transformer selected on validation. Only one epoch was run; more epochs were not tested.
 - Test split not yet used for the transformer.
+
+## 23. Transformer routing thresholds (validation only)
+- Chosen: ALLOW below 0.02, REVIEW above 0.95, LLM in between.
+- Validation: 33 toxic published, 21 clean flagged, 16.7% sent to LLM, cost 351 at 10:1.
+- Chosen by the 10:1 cost rule from section 18. 0.95 is the top of the swept range, so a higher ceiling was not tested.
+- Test split not used for this choice.
