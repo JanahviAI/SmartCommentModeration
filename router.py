@@ -1,20 +1,18 @@
-import joblib
-from scipy.sparse import hstack
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
 from rules.rules import check_rules
 
-LOW = 0.02   # placeholder, replaced below
-HIGH = 0.70
-
-bundle = joblib.load("models/classifier_v2.joblib")
-word, char, model = bundle["word"], bundle["char"], bundle["model"]
-CUTOFF = 0.10  # chosen on validation with a 10:1 miss-to-flag cost ratio
+LOW, HIGH = 0.02, 0.95
+PATH = "models/distilroberta_toxic"
+tok = AutoTokenizer.from_pretrained(PATH)
+clf = AutoModelForSequenceClassification.from_pretrained(PATH).to("cuda").eval()
 
 
 def _score(text: str) -> float:
-    X = hstack([word.transform([text]), char.transform([text])]).tocsr()
-    return float(model.predict_proba(X)[0, 1])
-
-
+    enc = tok([text], truncation=True, max_length=128, return_tensors="pt").to("cuda")
+    with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16):
+        logits = clf(**enc).logits.float()
+    return float(torch.softmax(logits, dim=1)[0, 1])
 def route(text: str) -> dict:
     """Decide what happens to one comment. Returns the action, the layer, and the reason."""
     text = text or ""
@@ -30,13 +28,16 @@ def route(text: str) -> dict:
         return {"action": "ALLOW", "layer": "classifier", "reason": None, "p_toxic": p}
     if p > HIGH:
         return {"action": "REVIEW", "layer": "classifier", "reason": None, "p_toxic": p}
-    
-    # Layer 3: ambiguous, sent to the LLM
+
+    # Layer 3: ambiguous. The LLM may allow only when confident (>= 0.90).
     from llm.reviewer import review
     verdict = review(text)
-    if verdict["label"] == "not_toxic" and verdict.get("confidence", 0) >= 0.8:
-        return {"action": "ALLOW", "layer": "llm", "reason": verdict["reason"], "p_toxic": p}
-    if verdict["label"] == "toxic" and verdict.get("confidence", 0) >= 0.8:
-        return {"action": "REVIEW", "layer": "llm", "reason": verdict["reason"], "p_toxic": p}
-    # Anything uncertain or low-confidence goes to a human
-    return {"action": "REVIEW", "layer": "llm", "reason": verdict["reason"], "p_toxic": p}
+    label = verdict.get("label", "uncertain")
+    conf = float(verdict.get("confidence", 0))
+    reason = verdict.get("reason", "")
+
+    if label == "not_toxic" and conf >= 0.90:
+        return {"action": "ALLOW", "layer": "llm", "reason": reason, "p_toxic": p}
+    # Everything else, including toxic verdicts, uncertain verdicts, and low-confidence
+    # allows, goes to a human. The LLM never publishes a comment it isn't sure about.
+    return {"action": "REVIEW", "layer": "llm", "reason": reason, "p_toxic": p}
