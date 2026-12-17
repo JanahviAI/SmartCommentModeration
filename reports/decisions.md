@@ -119,3 +119,9 @@
 - Cutoff is sensitive to the ratio. The chosen ratio is a stated assumption and must be reviewed by whoever owns moderation policy.
 - Test split not used for this choice.
 
+## 19. v2 model selection (validation only)
+- v2 = word 1–2 grams + character 3–5 grams, logistic regression, isotonic calibration. v1 kept for comparison.
+- At every cost ratio tested (5:1, 10:1, 20:1), v2 has fewer misses and fewer flags than v1 at each model's best cutoff.
+- Adopted v2 at cutoff 0.10 (10:1 policy assumption from section 18).
+- v1 cutoffs at low thresholds flag heavily; v1 routing numbers from section 12 used a cutoff that is not the cost-optimal one, so they are superseded by v2.
+- All selection on validation. Test split not yet used for v2.
