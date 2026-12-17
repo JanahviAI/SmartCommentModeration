@@ -132,3 +132,11 @@
 - Chosen by the 10:1 cost rule from section 18. Lowest total cost in the sweep.
 - Thresholds were not tuned on the test split.
 - Supersedes the v1 routing thresholds in section 10 for the router.
+
+## 21. Final test-split result (reported once)
+- v1 routing (0.02 / 0.70): auto-allowed 68.4%, LLM 25.6%, human 6.0%, toxic published 65 of 2,294, clean flagged 112
+- v2 routing (0.02 / 0.90): auto-allowed 72.7%, LLM 22.7%, human 4.6%, toxic published 46 of 2,294, clean flagged 15
+- v2 classifier at 0.10 cutoff: F1 0.70, precision 0.56, recall 0.932 (lower F1 by design; recall-focused cost policy)
+- v2 was selected on validation (section 19–20). This is the single test-split evaluation of v2.
+- LLM-routed comments are not evaluated at scale for budget reasons.
+- The README's results table should be updated to v2, with v1 shown for comparison.
