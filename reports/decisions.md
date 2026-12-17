@@ -140,3 +140,10 @@
 - v2 was selected on validation (section 19–20). This is the single test-split evaluation of v2.
 - LLM-routed comments are not evaluated at scale for budget reasons.
 - The README's results table should be updated to v2, with v1 shown for comparison.
+
+## 22. Fine-tuned transformer (validation only)
+- Model: DistilRoBERTa, fine-tuned 1 epoch on Jigsaw train (111,699 comments), fp16, lr 2e-5, batch 32, max length 128.
+- Validation at 10:1 rule: cost 2,484 (cutoff 0.11), misses 107, flags 1,414.
+- v2 at 10:1 rule: cost 3,208 (cutoff 0.09), misses 133, flags 1,878.
+- Transformer selected on validation. Only one epoch was run; more epochs were not tested.
+- Test split not yet used for the transformer.
