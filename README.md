@@ -15,21 +15,24 @@ A hybrid comment moderation pipeline. Cheap rules and a calibrated classifier ha
 
 **Final test split (Jigsaw, 23,936 comments, reported once):**
 
-| Measure | Value |
-|---|---|
-| Classifier alone F1 (toxic) | 0.765 |
-| Classifier precision / recall | 0.859 / 0.690 |
-| Auto-allowed by classifier and rules | 68.4% |
-| Sent to LLM | 25.6% |
-| Sent to human | 6.0% |
-| Toxic comments auto-allowed | 65 of 2,294 (2.8%) |
+| Measure | v1 (word n-grams) | v2 (word + character n-grams) |
+|---|---|---|
+| Routing: auto-allowed | 68.4% | 72.7% |
+| Routing: sent to LLM | 25.6% | 22.7% |
+| Routing: sent to human | 6.0% | 4.6% |
+| Toxic comments published by mistake | 65 of 2,294 (2.8%) | 46 of 2,294 (2.0%) |
+| Clean comments sent to humans | 112 | 15 |
+| Classifier F1 (toxic, at cutoff 0.5 for v1, 0.10 for v2) | 0.765 | 0.700 |
+| Classifier recall (toxic) | 0.690 | 0.932 |
+
+v2 is the adopted model. Its classifier F1 is lower by design: its cutoff was chosen to catch more toxic comments, which is what the routing table reflects.
 
 **Identity audit (Measuring Hate Speech test split, non-hateful comments):**
 - Overall false positive rate: 29.5%
 - Gender 40.4%, sexuality 38.8%, disability 40.9% (small sample), age 30.8% (small sample)
 - Race 22.9%, religion 18.0%, origin 14.5%, politics 22.0%
 
-**Small-sample comparison (100 comments, 11 toxic):** the classifier had no false positives and 5 misses. The hybrid had 5 false positives and 3 misses, using 23 LLM calls.
+**Small-sample comparison (100 comments, 11 toxic):** the v1 classifier alone had no false positives and 5 misses. The hybrid had 5 false positives and 3 misses, using 23 LLM calls. This comparison was run on v1 and is not repeated for v2.
 
 ## Limitations
 
