@@ -161,3 +161,8 @@
 - v1 and v2 results are in sections 17 and 21 for comparison.
 - LLM-routed comments are still not evaluated at scale for budget reasons.
 - This is the single test-split evaluation of the transformer. No further tuning on the test split.
+
+## 25. Prompt change (20-comment validation sample)
+- Old prompt: toxic allowed 1, clean flagged 6.
+- New prompt (adds: swearing alone, not aimed at a person or group, is not toxic): toxic allowed 1, clean flagged 5.
+- Difference of one comment on 20 is not conclusive. New prompt kept as a candidate for the final test on a separate sample.
