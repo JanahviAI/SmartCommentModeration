@@ -125,3 +125,10 @@
 - Adopted v2 at cutoff 0.10 (10:1 policy assumption from section 18).
 - v1 cutoffs at low thresholds flag heavily; v1 routing numbers from section 12 used a cutoff that is not the cost-optimal one, so they are superseded by v2.
 - All selection on validation. Test split not yet used for v2.
+
+## 20. v2 routing thresholds (validation only)
+- Chosen: ALLOW below 0.02, REVIEW above 0.90, LLM in between.
+- Validation at this setting: 44 toxic comments published (vs 67 for v1 routing), 16 clean comments sent to humans, 23.2% sent to LLM.
+- Chosen by the 10:1 cost rule from section 18. Lowest total cost in the sweep.
+- Thresholds were not tuned on the test split.
+- Supersedes the v1 routing thresholds in section 10 for the router.
