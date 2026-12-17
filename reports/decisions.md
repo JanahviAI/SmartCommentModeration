@@ -111,3 +111,11 @@
 - LLM-routed comments were not evaluated at full scale for budget reasons. Their decisions are not included in the numbers above.
 - Classifier-alone numbers use a different setup from the baseline (balanced weights); they are not directly comparable.
 - Test split used once. No further tuning after this point.
+
+## 18. Cost-based cutoff (v2, validation only)
+- Features: word 1–2 grams + character 3–5 grams (char_wb)
+- Cost ratio: 10 units per missed toxic comment, 1 unit per false flag. Chosen as a policy assumption about harm versus moderator capacity; not optimized for F1.
+- Sensitivity (validation): 5:1 → cutoff 0.15 (203 misses, 1,258 flags); 10:1 → 0.10 (151, 1,743); 20:1 → 0.05 (88, 2,714)
+- Cutoff is sensitive to the ratio. The chosen ratio is a stated assumption and must be reviewed by whoever owns moderation policy.
+- Test split not used for this choice.
+
