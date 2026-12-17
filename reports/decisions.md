@@ -166,3 +166,12 @@
 - Old prompt: toxic allowed 1, clean flagged 6.
 - New prompt (adds: swearing alone, not aimed at a person or group, is not toxic): toxic allowed 1, clean flagged 5.
 - Difference of one comment on 20 is not conclusive. New prompt kept as a candidate for the final test on a separate sample.
+
+## 26. LLM ALLOW confidence threshold (100-comment sample, v2 prompt)
+- Without a threshold: 65 allowed, 6 toxic allowed, 0 to humans.
+- Threshold 0.90: 41 allowed, 3 toxic allowed, 24 to humans.
+- Threshold 0.95: 32 allowed, 3 toxic allowed, 33 to humans.
+- Chosen: LLM may ALLOW only at confidence >= 0.90; anything less goes to a human.
+- Sample is 100 comments, so differences of a few comments are not statistically strong.
+- Residual misses at 0.90 (3 of 100 sample): the three remaining toxic-labeled comments were read by hand. One appears to be a label error (fictional reference). Two are borderline: a meta discussion quoting an abusive phrase, and mild name-calling about a past edit. None is a clear case of targeted abuse.
+- Reported as a limit of the definition, not as clear model failure.
