@@ -153,3 +153,11 @@
 - Validation: 33 toxic published, 21 clean flagged, 16.7% sent to LLM, cost 351 at 10:1.
 - Chosen by the 10:1 cost rule from section 18. 0.95 is the top of the swept range, so a higher ceiling was not tested.
 - Test split not used for this choice.
+
+## 24. Final test-split result, transformer (reported once)
+- Model: DistilRoBERTa fine-tuned 1 epoch, chosen on validation over v1 and v2 (sections 19 and 22).
+- Classifier alone (cutoff 0.11): F1 0.734, precision 0.597, recall 0.954.
+- Routing (0.02 / 0.95): auto-allowed 78.4%, LLM 16.8%, human 4.9%. Toxic published 33 of 2,294. Clean flagged 20.
+- v1 and v2 results are in sections 17 and 21 for comparison.
+- LLM-routed comments are still not evaluated at scale for budget reasons.
+- This is the single test-split evaluation of the transformer. No further tuning on the test split.
