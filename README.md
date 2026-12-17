@@ -5,11 +5,17 @@ A hybrid comment moderation pipeline. Cheap rules and a calibrated classifier ha
 ## How it works
 
 1. **Rules:** high-precision patterns, such as email addresses and ALL-CAPS shouting. Matches go to human review.
-2. **Classifier:** TF-IDF features with calibrated logistic regression, trained on the Jigsaw dataset.
+2. **Classifier:** a fine-tuned DistilRoBERTa model, trained on the Jigsaw dataset for one epoch on a GPU.
    - Below 0.02: allowed automatically
-   - Above 0.70: sent to a human
+   - Above 0.95: sent to a human
    - In between: sent to the LLM
-3. **LLM reviewer:** Claude Haiku, returning a label, confidence, and reason as JSON. It only decides when unsure of nothing; low-confidence or uncertain results go to a human.
+3. **LLM reviewer:** Claude Haiku, returning a label, confidence, and reason as JSON.
+   - The LLM may allow a comment only if it says not toxic with confidence of 0.90 or higher.
+   - Anything else, including toxic verdicts and uncertain verdicts, goes to a human.
+
+The LLM can clear a comment but never penalize one. Penalty-relevant decisions always go to a person.
+
+Earlier classifiers (TF-IDF with word n-grams, and with character n-grams) are kept in the repo for comparison.
 
 ## Results
 
@@ -42,6 +48,8 @@ v2 is the adopted model. Its classifier F1 is lower by design: its cutoff was ch
 - **Age of data.** Jigsaw is from 2017–2018 and Measuring Hate Speech from 2020. Neither reflects current platform language.
 - **Cross-dataset drop.** The Jigsaw-trained classifier scored F1 0.55 on Measuring Hate Speech, a generalization limit, not a bug.
 - **English only.**
+- **Residual misses at the LLM threshold.** On a 100-comment sample, the LLM stage with the 0.90 rule let through 3 toxic-labeled comments. Read by hand, one appears to be a label error, and two are borderline (a meta discussion quoting an abusive phrase, and mild name-calling about a past edit). None is a clear case of targeted abuse. This is reported as a limit of the label definition, not as a confirmed model failure.
+- **LLM sample size.** The LLM stage was evaluated on 100 comments, so differences of a few comments are not statistically strong.
 
 ## Setup
 
