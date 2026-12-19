@@ -8,6 +8,7 @@ from anthropic import Anthropic
 load_dotenv()
 client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 MODEL = "claude-haiku-4-5"
+PROMPT_VERSION = "v2"
 
 # Budget guard: the most API calls allowed in one run. Default 0 means no API calls at all.
 MAX_CALLS = int(os.getenv("LLM_MAX_CALLS", "0"))
@@ -16,6 +17,8 @@ _calls_made = 0
 _cache = json.loads(CACHE_FILE.read_text(encoding="utf-8")) if CACHE_FILE.exists() else {}
 
 PROMPT = """You are a content moderation reviewer. Decide whether the comment below is toxic (insulting, hateful, threatening, or abusive toward a person or group).
+
+Profanity or swearing alone, when it is not aimed at a person or group, is not toxic. Describing a file, product, or topic with a swear word is not toxic.
 
 Reply with JSON only, in this exact form:
 {{"label": "toxic" or "not_toxic" or "uncertain", "confidence": 0.0 to 1.0, "reason": "one short sentence"}}
@@ -27,8 +30,7 @@ Comment:
 
 
 def _key(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
+    return hashlib.sha256((PROMPT_VERSION + "\n" + text).encode("utf-8")).hexdigest()
 
 def review(text: str) -> dict:
     """Label one comment. Uses the cache first, then the API within the call limit."""

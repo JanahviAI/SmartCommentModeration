@@ -8,3 +8,4 @@ data/processed/
 models/*.joblib
 llm/cache.json
 .DS_Store
+models/distilroberta_toxic/
