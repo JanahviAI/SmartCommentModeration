@@ -196,3 +196,11 @@
 - The 2-epoch model misses 20 more toxic comments and flags 254 fewer clean ones. The net cost gain is 2% under the 10:1 rule, which doesn't clearly justify double the training time.
 - Decision: 1-epoch model kept as the adopted transformer, pending a check at other cost ratios.
 - Test split not used for this comparison.
+
+## 30. 1-epoch vs 2-epoch across cost ratios (validation only)
+- 5:1: 1 epoch cost 1,806 (misses 175, flags 931); 2 epoch cost 1,784 (misses 199, flags 789).
+- 10:1: 1 epoch cost 2,484 (misses 107, flags 1,414); 2 epoch cost 2,430 (misses 127, flags 1,160).
+- 20:1: 1 epoch cost 3,269 (misses 68, flags 1,909); 2 epoch cost 3,258 (misses 55, flags 2,158). 2-epoch best cutoff is 0.02, the lowest value searched, so the true optimum may be lower.
+- The 2-epoch model is cheaper at all three ratios, by 0.3% to 2.2%. The gain is small and changes the error mix by policy ratio.
+- Decision: 1-epoch model kept as adopted transformer. 2-epoch reported as a tested variant.
+- Test split not used for this comparison.
