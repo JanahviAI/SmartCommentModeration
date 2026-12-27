@@ -182,3 +182,10 @@
 - Transformer (cutoff 0.11, routing 0.02/0.95): F1 0.521; hateful missed 20; clean to humans 970; LLM 47.3%; human 33.5%.
 - F1 is a tie. Transformer misses fewer hateful comments but sends more clean comments to humans.
 - Not retuned on this dataset; a retuned comparison would be a separate, labeled experiment.
+
+## 28. Identity bias, matched comparison (Measuring Hate Speech test, non-hateful comments)
+- Matched to 30% overall false positive rate, so cutoffs differ but error rates are equal. v2 cutoff 0.61, transformer cutoff 0.81.
+- Gender 42.3% (v2) and 42.1% (transformer); origin 14.1% and 13.7%.
+- Spread: 0.282 (v2), 0.284 (transformer). Neither model is fairer by this measure.
+- The transformer does not reduce the identity gap. The bias likely comes from training data and labels, not the architecture.
+- Disability group n=115, so per-group differences of a few points are not reliable.
