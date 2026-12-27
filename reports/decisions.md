@@ -204,3 +204,10 @@
 - The 2-epoch model is cheaper at all three ratios, by 0.3% to 2.2%. The gain is small and changes the error mix by policy ratio.
 - Decision: 1-epoch model kept as adopted transformer. 2-epoch reported as a tested variant.
 - Test split not used for this comparison.
+
+## 31. LLM stage on test split (150 comments, 47 toxic, v2 prompt, 0.90 rule)
+- Toxic comments allowed by LLM: 5 of 47 (10.6%).
+- Clean comments sent to humans: 52 of 103 (50.5%).
+- This is the first LLM measurement on the test split. Earlier LLM results (section 26) were on 100 validation comments with fewer toxic cases, and are not directly comparable.
+- The LLM stage is the weakest part of the system. The routing gains in sections 19 to 21 come from the classifier, not the LLM.
+- No further tuning on this test sample. Any prompt change needs validation and a labeled second test.
