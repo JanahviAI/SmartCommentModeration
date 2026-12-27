@@ -175,3 +175,10 @@
 - Sample is 100 comments, so differences of a few comments are not statistically strong.
 - Residual misses at 0.90 (3 of 100 sample): the three remaining toxic-labeled comments were read by hand. One appears to be a label error (fictional reference). Two are borderline: a meta discussion quoting an abusive phrase, and mild name-calling about a past edit. None is a clear case of targeted abuse.
 - Reported as a limit of the definition, not as clear model failure.
+
+## 27. Cross-dataset comparison, v2 and transformer (Measuring Hate Speech test, n=5,935)
+- Thresholds from Jigsaw validation, unchanged (transfer test, no retuning).
+- v2 (cutoff 0.10, routing 0.02/0.90): F1 0.523; hateful missed 32; clean to humans 833; LLM 54.7%; human 28.9%.
+- Transformer (cutoff 0.11, routing 0.02/0.95): F1 0.521; hateful missed 20; clean to humans 970; LLM 47.3%; human 33.5%.
+- F1 is a tie. Transformer misses fewer hateful comments but sends more clean comments to humans.
+- Not retuned on this dataset; a retuned comparison would be a separate, labeled experiment.
