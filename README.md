@@ -57,11 +57,12 @@ This audit was run on the TF-IDF classifier. It has not yet been repeated for th
 
 **Small-sample comparison (100 comments, 11 toxic, TF-IDF classifier vs. hybrid):** the classifier alone had no false positives and 5 misses. The hybrid had 5 false positives and 3 misses, using 23 LLM calls.
 
-**LLM stage:** Evaluated on 100 comments from the validation split, not the test split, using the v2 prompt. Without a confidence rule, the LLM allowed 6 of 23 toxic comments. With the rule that it may allow only at confidence 0.90 or higher, that dropped to 3, and 24 more comments went to humans. The LLM was not evaluated at scale on the test split.
+**LLM stage, test split (150 comments from the uncertain band, 47 toxic, v2 prompt, 0.90 rule):** The LLM allowed 5 of 47 toxic comments (about 11%) and sent 52 of 103 clean comments to humans (about 50%). This is the most representative measurement of the LLM stage, and it shows the LLM is the weakest part of the system. An earlier 100-comment check on validation data, which had fewer toxic cases, is not directly comparable.
 
 ## Limitations
 
 - **The LLM trade-off is not solved.** The 0.90 rule reduces toxic comments allowed but increases human review. Reducing both LLM calls and human reviews would require a more accurate LLM or a narrower uncertain band, neither of which is measured here.
+- **LLM sample size.** The LLM was measured on 150 test-split comments from the uncertain band. That's a single sample, and a larger run would narrow the estimate. The LLM was not run on the full uncertain band, which was too costly for this project.
 - **Epoch comparison is small and validation-only.** The 2-epoch model was not evaluated on Measuring Hate Speech, and the gain on Jigsaw is small.
 - **Residual misses at the LLM threshold.** Of the 3 toxic-labeled comments still allowed at 0.90, one appears to be a label error (a fictional reference), and two are borderline (a meta discussion quoting an abusive phrase, and mild name-calling about a past edit). None is a clear case of targeted abuse. This is reported as a limit of the label definition, not as a confirmed model failure.
 - **Label definitions differ.** Jigsaw's `toxic` label includes profanity that isn't aimed at anyone. The LLM prompt counts only insults, threats, or abuse toward a person or group. Some apparent misses are label disagreements.
