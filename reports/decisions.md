@@ -189,3 +189,10 @@
 - Spread: 0.282 (v2), 0.284 (transformer). Neither model is fairer by this measure.
 - The transformer does not reduce the identity gap. The bias likely comes from training data and labels, not the architecture.
 - Disability group n=115, so per-group differences of a few points are not reliable.
+
+## 29. Two-epoch transformer (validation only)
+- 1 epoch: cost 2,484 (10:1), misses 107, flags 1,414, cutoff 0.11.
+- 2 epochs: cost 2,430 (10:1), misses 127, flags 1,160, cutoff 0.11.
+- The 2-epoch model misses 20 more toxic comments and flags 254 fewer clean ones. The net cost gain is 2% under the 10:1 rule, which doesn't clearly justify double the training time.
+- Decision: 1-epoch model kept as the adopted transformer, pending a check at other cost ratios.
+- Test split not used for this comparison.
