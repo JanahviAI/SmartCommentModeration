@@ -211,3 +211,17 @@
 - This is the first LLM measurement on the test split. Earlier LLM results (section 26) were on 100 validation comments with fewer toxic cases, and are not directly comparable.
 - The LLM stage is the weakest part of the system. The routing gains in sections 19 to 21 come from the classifier, not the LLM.
 - No further tuning on this test sample. Any prompt change needs validation and a labeled second test.
+
+## 32. Estimated hybrid miss rate (extrapolated, not measured end to end)
+- Classifier and rules: 33 toxic published of 2,294 (1.4%).
+- LLM band: about 25.6% of comments, roughly 4,000 in the test split. LLM allowed 10.6% of its toxic comments in a 150-comment sample.
+- Extrapolated LLM misses: roughly 135 toxic published from the band.
+- Estimated combined: roughly 170 of 2,294 (about 7%). This is a scaled estimate from a 150-comment sample, not a measured end-to-end result.
+- A full end-to-end run on the test split would measure this directly, but it needs about 4,000 API calls, which is not affordable on this budget.
+
+## 33. Score-as-context prompt (20-comment validation screen)
+- Sample: 20 validation comments from the uncertain band, 6 toxic.
+- Current prompt: 0 toxic allowed, 6 clean to humans.
+- Score-as-context prompt: 0 toxic allowed, 6 clean to humans.
+- No difference detected. Too small to conclude either way; the sample contains few of the failure cases.
+- Not adopted. A larger validation test would be needed to evaluate it properly.
