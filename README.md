@@ -40,13 +40,29 @@ The transformer was selected on validation, not on the test split. It has the fe
 
 This audit was run on the TF-IDF classifier. It has not yet been repeated for the transformer.
 
+**Cross-dataset transfer (Measuring Hate Speech test split, thresholds from Jigsaw validation, not retuned):**
+- v2: F1 0.523, hateful missed 32, clean sent to humans 833, LLM 54.7%, human 28.9%.
+- Transformer: F1 0.521, hateful missed 20, clean sent to humans 970, LLM 47.3%, human 33.5%.
+- F1 is a tie. The transformer misses fewer hateful comments but sends more clean comments to humans.
+
+**Identity bias, matched to 30% overall false positive rate (Measuring Hate Speech test, non-hateful comments):**
+- Gender 42% for both models; origin 14% for both. Spread 0.28 for both.
+- Neither model reduces the gap between groups. The bias comes from the data and labels, not the architecture.
+- The per-group comparison for disability uses 115 comments and is not reliable.
+
+**Epochs (Jigsaw validation, cost ratios 5:1, 10:1, 20:1):**
+- The 2-epoch model is cheaper at all three ratios, by 0.3% to 2.2%. The gain is small and changes the error mix by policy.
+- Adopted model remains the 1-epoch transformer.
+
+
 **Small-sample comparison (100 comments, 11 toxic, TF-IDF classifier vs. hybrid):** the classifier alone had no false positives and 5 misses. The hybrid had 5 false positives and 3 misses, using 23 LLM calls.
 
-**LLM stage (100-comment sample, v2 prompt):** without a confidence rule, the LLM allowed 6 toxic-labeled comments. With the rule that it may allow only at confidence 0.90 or higher, that dropped to 3. The sample is small, so differences of a few comments are not statistically strong.
+**LLM stage:** Evaluated on 100 comments from the validation split, not the test split, using the v2 prompt. Without a confidence rule, the LLM allowed 6 of 23 toxic comments. With the rule that it may allow only at confidence 0.90 or higher, that dropped to 3, and 24 more comments went to humans. The LLM was not evaluated at scale on the test split.
 
 ## Limitations
 
-- **The LLM stage was evaluated on 100 comments only.** Its share of the final error rate across the full test set is not measured. A full run was too costly for this project.
+- **The LLM trade-off is not solved.** The 0.90 rule reduces toxic comments allowed but increases human review. Reducing both LLM calls and human reviews would require a more accurate LLM or a narrower uncertain band, neither of which is measured here.
+- **Epoch comparison is small and validation-only.** The 2-epoch model was not evaluated on Measuring Hate Speech, and the gain on Jigsaw is small.
 - **Residual misses at the LLM threshold.** Of the 3 toxic-labeled comments still allowed at 0.90, one appears to be a label error (a fictional reference), and two are borderline (a meta discussion quoting an abusive phrase, and mild name-calling about a past edit). None is a clear case of targeted abuse. This is reported as a limit of the label definition, not as a confirmed model failure.
 - **Label definitions differ.** Jigsaw's `toxic` label includes profanity that isn't aimed at anyone. The LLM prompt counts only insults, threats, or abuse toward a person or group. Some apparent misses are label disagreements.
 - **Single-epoch training.** The transformer was trained for one epoch. More training was not tested.
