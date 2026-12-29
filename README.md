@@ -19,17 +19,52 @@ Earlier classifiers (TF-IDF with word n-grams, and with word plus character n-gr
 
 ## Results
 
-**Final test split (Jigsaw, 23,936 comments). Each model was reported once.**
+## Results
 
-| Measure | v1 (TF-IDF, words) | v2 (TF-IDF, words + characters) | Transformer (adopted) |
+Each classifier uses its adopted routing thresholds. The LLM rule is the 0.90 confidence rule. Each model's test split result was measured once, after its choices were fixed on validation.
+
+**Table 1: Jigsaw test split (23,936 comments, 2,294 toxic)**
+
+| Model | Toxic published by mistake | Clean sent to humans | Sent to LLM | Auto-allowed | Classifier F1 | Classifier recall |
+|---|---|---|---|---|---|---|
+| v1: TF-IDF, words | 65 | 112 | 25.6% | 68.4% | 0.765 | 0.690 |
+| v2: TF-IDF, words + characters | 46 | 15 | 22.7% | 72.7% | 0.700 | 0.932 |
+| Transformer, 1 epoch (adopted) | **33** | 20 | **16.8%** | **78.4%** | 0.734 | 0.954 |
+| Transformer, 2 epochs | not run on test | not run on test | n/a | n/a | n/a | n/a |
+
+The 2-epoch model was compared on validation only. It was slightly cheaper at 5:1, 10:1, and 20:1 (0.3% to 2.2%), which did not justify double the training time.
+
+**Table 2: Measuring Hate Speech test split (5,935 comments, 1,553 hateful). Transfer test: Jigsaw thresholds, not retuned.**
+
+| Model | Hateful published by mistake | Share sent to humans | Sent to LLM | Classifier F1 |
+|---|---|---|---|---|
+| v1: TF-IDF, words | 43 (2.8%) | 33.0% | 54.6% | 0.550 |
+| v2: TF-IDF, words + characters | 32 (2.1%) | 28.9% | 54.7% | 0.523 |
+| Transformer, 1 epoch | 20 (1.3%) | 33.5% | 47.3% | 0.521 |
+| Transformer, 2 epochs | not run | not run | n/a | n/a |
+
+v1 used routing thresholds 0.02 / 0.70. v2 used 0.02 / 0.90 and the transformer used 0.02 / 0.95. The F1 scores are close to a tie for v2 and the transformer. The transformer publishes fewer hateful comments, but sends more clean comments to humans.
+
+**Table 3: Identity bias (Measuring Hate Speech test, non-hateful comments, matched to 30% overall false alarm rate)**
+
+| Model | Gender | Origin | Spread (max minus min) |
 |---|---|---|---|
-| Toxic comments published by mistake | 65 of 2,294 (2.8%) | 46 of 2,294 (2.0%) | **33 of 2,294 (1.4%)** |
-| Clean comments sent to humans | 112 | 15 | 20 |
-| Sent to LLM | 25.6% | 22.7% | **16.8%** |
-| Auto-allowed | 68.4% | 72.7% | **78.4%** |
-| Sent to human | 6.0% | 4.6% | 4.9% |
-| Classifier recall (toxic) | 0.690 | 0.932 | 0.954 |
-| Classifier F1 (toxic) | 0.765 | 0.700 | 0.734 |
+| v1: TF-IDF, words | not run at matched rate (single cutoff: overall 29.5%, gender 40.4%, origin 14.5%) | | |
+| v2: TF-IDF, words + characters | 42.3% | 14.1% | 0.282 |
+| Transformer, 1 epoch | 42.1% | 13.7% | 0.284 |
+
+Both models show the same group gap, so the cause is in the training data and labels, not the architecture.
+
+**Table 4: LLM stage (uncertain band only, 150 test-split comments, 47 toxic, v2 prompt, Claude Haiku 4.5, 0.90 rule)**
+
+| Measure | Result |
+|---|---|
+| Toxic comments allowed by the LLM | 5 of 47 (10.6%) |
+| Clean comments sent to humans | 52 of 103 (50.5%) |
+
+This is the weakest part of the system. It is measured on a single sample and was not run on the full uncertain band. A stronger model or a second sample would need its own test run.
+
+**Not measured:** the LLM stage for v1 and v2 separately, the 2-epoch model on Measuring Hate Speech, and an identity audit for the 2-epoch model.
 
 The transformer was selected on validation, not on the test split. It has the fewest toxic comments published by mistake and sends the least to the LLM. Its classifier F1 is slightly below v1's because its cutoff (0.11) was chosen for recall under a cost rule that penalizes a missed toxic comment 10 times more than a false alarm.
 
